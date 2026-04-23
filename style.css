@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222;
+    background: linear-gradient(-45deg, #dbeafe, #eff6ff, #fdf2f8, #ede9fe);
+    background-size: 400% 400%;
+    animation: bgmove 12s ease infinite;
+}
+
+@keyframes bgmove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero {
+    height: 70vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('tajmahal.avif')
+        center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-overlay h1 {
+    color: white;
+    font-size: 52px;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+}
+
+.hero-overlay p {
+    color: #f8fafc;
+    font-size: 20px;
+}
+
+.intro {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto 10px;
+    text-align: center;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.intro h2 {
+    color: #0f172a;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #475569;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 34px;
+    margin-bottom: 25px;
+    color: #1e3a8a;
+}
+
+.slideshow {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    height: 500px;
+    margin: auto;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-size: cover;
+    background-position: center;
+    animation: fadeShow 16s infinite;
+}
+
+.slide1 {
+    background-image: url('tajmahal1.avif');
+    animation-delay: 0s;
+}
+.slide2 {
+    background-image: url('jaipur.avif');
+    animation-delay: 4s;
+}
+.slide3 {
+    background-image: url('kerala.avif');
+    animation-delay: 8s;
+}
+.slide4 {
+    background-image: url('manali.jpg');
+    animation-delay: 12s;
+}
+
+@keyframes fadeShow {
+    0% { opacity: 0; transform: scale(1.04); }
+    8% { opacity: 1; }
+    25% { opacity: 1; transform: scale(1); }
+    33% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 18px;
+    backdrop-filter: blur(6px);
+}
+
+
+input[type="radio"] {
+    display: none;
+}
+
+.preview-box {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+.preview {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: 24px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+    overflow: hidden;
+}
+
+.preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.08));
+}
+
+.preview-title {
+    position: absolute;
+    left: 25px;
+    bottom: 22px;
+    z-index: 2;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.preview1 { background-image: url('tajmahal1.avif'); }
+.preview2 { background-image: url('jaipur.avif'); }
+.preview3 { background-image: url('kerala.avif'); }
+.preview4 { background-image: url('manali.jpg'); }
+.preview5 { background-image: url('varanasi.webp'); }
+.preview6 { background-image: url('goa.avif'); }
+
+#img1:checked ~ .preview-box .preview1,
+#img2:checked ~ .preview-box .preview2,
+#img3:checked ~ .preview-box .preview3,
+#img4:checked ~ .preview-box .preview4,
+#img5:checked ~ .preview-box .preview5,
+#img6:checked ~ .preview-box .preview6 {
+    display: block;
+}
+
+.thumbnails {
+    max-width: 950px;
+    margin: 25px auto 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+}
+
+.thumb {
+    height: 110px;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid rgba(255,255,255,0.8);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.thumb:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 14px 24px rgba(0,0,0,0.18);
+}
+
+.thumb1 { background-image: url('tajmahal.avif'); }
+.thumb2 { background-image: url('jaipur.avif'); }
+.thumb3 { background-image: url('kerala.avif'); }
+.thumb4 { background-image: url('manali.jpg'); }
+.thumb5 { background-image: url('varanasi.webp'); }
+.thumb6 { background-image: url('goa.avif'); }
+
+
+footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    background: #1e3a8a;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .hero-overlay h1 {
+        font-size: 36px;
+    }
+
+    .section h2,
+    .intro h2 {
+        font-size: 28px;
+    }
+
+    .slideshow,
+    .preview {
+        height: 340px;
+    }
+
+    .thumbnails {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        height: 55vh;
+        padding: 20px;
+    }
+
+    .hero-overlay h1 {
+        font-size: 28px;
+    }
+
+    .hero-overlay p,
+    .intro p {
+        font-size: 16px;
+    }
+
+    .slideshow,
+    .preview {
+        height: 220px;
+    }
+
+    .preview-title,
+    .caption {
+        font-size: 16px;
+        padding: 8px 14px;
+    }
+
+    .thumbnails {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .thumb {
+        height: 85px;
+    }
+}
